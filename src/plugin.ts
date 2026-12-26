@@ -21,7 +21,7 @@ import {
 } from "./types";
 import * as v from "valibot";
 import { SoundboardView, VIEW_TYPE_SOUNDBOARD } from "./views/view.soundboard";
-import { appState } from "./state.svelte";
+import { appState, setSaveCallback } from "./state.svelte";
 import { buildDefaultSection, isSoundboardFile } from "./shared";
 import { DEFAULT_COLOR, ICON_COLORS } from "./constants/colors";
 
@@ -29,6 +29,7 @@ export default class Soundboard extends Plugin {
   onload(): void {
     this.registerView(VIEW_TYPE_SOUNDBOARD, (leaf) => new SoundboardView(leaf));
     this.addSettingTab(new SoundboardSettingsTab(this.app, this));
+    setSaveCallback(() => { this.saveConfig().catch(() => {}); });
 
     // - register handlers inside `onLayoutReady` to avoid events sent on vault load
     // - wait for workspace to be ready before loading config / building app state
@@ -81,7 +82,9 @@ export default class Soundboard extends Plugin {
   }
 
   onunload(): void {
-    this.saveConfig().catch(() => {});
+    this.saveConfig().catch((err) => {
+      console.error("Soundboard: failed to save config on unload", err);
+    });
   }
 
   // --------------------------------------------------------------------------
