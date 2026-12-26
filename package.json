@@ -12,7 +12,6 @@
     "test": "jest",
     "svelte-check": "svelte-check --tsconfig tsconfig.json",
     "changelog": "auto-changelog --package",
-    "release-notes": "auto-changelog --template conventional -o release-notes.md",
     "version": "node version-bump.mjs && npm run changelog && git add CHANGELOG.md manifest.json versions.json"
   },
   "keywords": [],
