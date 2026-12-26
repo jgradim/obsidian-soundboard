@@ -22,7 +22,7 @@ import {
 import * as v from "valibot";
 import { SoundboardView, VIEW_TYPE_SOUNDBOARD } from "./views/view.soundboard";
 import { appState, setSaveCallback } from "./state.svelte";
-import { buildDefaultSection, isSoundboardFile } from "./shared";
+import { buildDefaultSection, isSoundboardFile, allowedAudioExtensions } from "./shared";
 import { DEFAULT_COLOR, ICON_COLORS } from "./constants/colors";
 
 export default class Soundboard extends Plugin {
@@ -109,14 +109,31 @@ export default class Soundboard extends Plugin {
     await workspace.revealLeaf(leaf);
   }
 
+  private getFilesInRootFolder(rootFolder: string): TFile[] {
+    if (!rootFolder) return [];
+    const folder = this.app.vault.getFolderByPath(rootFolder);
+    if (!folder) return [];
+
+    const files: TFile[] = [];
+    const traverse = (f: TFolder): void => {
+      for (const child of f.children) {
+        if (child instanceof TFile) {
+          if (allowedAudioExtensions.includes(child.extension)) {
+            files.push(child);
+          }
+        } else if (child instanceof TFolder) {
+          traverse(child);
+        }
+      }
+    };
+    traverse(folder);
+    return files;
+  }
+
   getSoundboardFiles(): Array<TFile> {
-    return this.app.vault
-      .getAllLoadedFiles()
-      .filter(
-        (file: TAbstractFile) =>
-          isSoundboardFile(file, appState.settings.rootFolder) &&
-          file instanceof TFile,
-      );
+    return this.getFilesInRootFolder(appState.settings.rootFolder).filter(
+      (file) => isSoundboardFile(file, appState.settings.rootFolder),
+    );
   }
 
   buildTrack(file: TFile): Track {
@@ -136,9 +153,8 @@ export default class Soundboard extends Plugin {
   buildVaultTracks(savedData: PluginConfiguration): Record<string, Track> {
     const { vault } = this.app;
 
-    const audioTracks = this.app.vault
-      .getAllLoadedFiles()
-      .filter((file: TAbstractFile) =>
+    const audioTracks = this.getFilesInRootFolder(savedData.settings.rootFolder)
+      .filter((file: TFile) =>
         isSoundboardFile(file, savedData.settings.rootFolder),
       )
       .reduce((tracks, file: TFile) => {
