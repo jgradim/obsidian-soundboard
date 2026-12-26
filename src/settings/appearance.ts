@@ -14,6 +14,7 @@ export default function renderAppearanceSettings(
 
   new SettingGroup(containerEl)
     .setHeading("Appearance")
+    .addClass("soundboard-settings-group")
     .addSetting((setting) => {
       setting
         .setName("Tile size")
