@@ -1,75 +1,75 @@
-import z from "zod";
+import * as v from "valibot";
 
-export const TrackSchema = z.object({
-  path: z.string(),
-  uri: z.string(),
-  name: z.string(),
-  icon: z.string(),
-  bg: z.string(),
-  fg: z.string(),
+export const TrackSchema = v.object({
+  path: v.string(),
+  uri: v.string(),
+  name: v.string(),
+  icon: v.string(),
+  bg: v.string(),
+  fg: v.string(),
 });
 
-export const TileSchema = z.object({
-  track: z.string().nullable(),
-  volume: z.number(),
-  loop: z.boolean(),
+export const TileSchema = v.object({
+  track: v.nullable(v.string()),
+  volume: v.number(),
+  loop: v.boolean(),
 });
 
-export const SectionSchema = z.object({
-  name: z.string().nullable(),
-  tiles: z.array(TileSchema),
-  autoplay: z.boolean(),
-  repeat: z.boolean(),
-  visible: z.boolean(),
-})
+export const SectionSchema = v.object({
+  name: v.nullable(v.string()),
+  tiles: v.array(TileSchema),
+  autoplay: v.boolean(),
+  repeat: v.boolean(),
+  visible: v.boolean(),
+});
 
-export const TileSizeSchema = z.enum(["s", "m", "l"]);
+export const TileSizeSchema = v.picklist(["s", "m", "l"]);
 
-export const PluginSettingsSchema = z.object({
-  rootFolder: z.string(),
-  useSections: z.boolean(),
+export const PluginSettingsSchema = v.object({
+  rootFolder: v.string(),
+  useSections: v.boolean(),
   tileSize: TileSizeSchema,
 });
 
-export const PluginDataSchema = z.object({
-  tracks: z.record(z.string(), TrackSchema),
-  tiles: z.array(TileSchema),
-  sections: z.array(SectionSchema),
+export const PluginDataSchema = v.object({
+  tracks: v.record(v.string(), TrackSchema),
+  tiles: v.array(TileSchema),
+  sections: v.array(SectionSchema),
 });
 
-export const PluginConfigurationSchema = z.object({
+export const PluginConfigurationSchema = v.object({
   settings: PluginSettingsSchema,
   data: PluginDataSchema,
 });
 
-export const AppStateSchema = z.object({
+export const AppStateSchema = v.object({
   settings: PluginSettingsSchema,
-  tracks: z.record(z.string(), TrackSchema),
-  tiles: z.array(TileSchema),
-  sections: z.array(SectionSchema),
-})
+  tracks: v.record(v.string(), TrackSchema),
+  tiles: v.array(TileSchema),
+  sections: v.array(SectionSchema),
+});
 
-export const SoundboardDataSchema = z.object({
-  settings: z.object({
-    rootFolder: z.string().default(""),
-    useSections: z.boolean().default(false),
-    tileSize: z.enum(["s", "m", "l"]).default("s"),
+export const SoundboardDataSchema = v.object({
+  settings: v.object({
+    rootFolder: v.optional(v.string(), ""),
+    useSections: v.optional(v.boolean(), false),
+    tileSize: v.optional(v.picklist(["s", "m", "l"]), "s"),
   }),
-  data: z.object({
-    tracks: z.record(z.string(), TrackSchema).default({}),
-    tiles: z.array(TileSchema).default([]),
-    sections: z.array(SectionSchema).default([]),
+  data: v.object({
+    tracks: v.optional(v.record(v.string(), TrackSchema), {}),
+    tiles: v.optional(v.array(TileSchema), []),
+    sections: v.optional(v.array(SectionSchema), []),
   }),
 });
 
-export type Track = z.infer<typeof TrackSchema>;
-export type Tile = z.infer<typeof TileSchema>;
-export type Section = z.infer<typeof SectionSchema>;
+export type Track = v.InferOutput<typeof TrackSchema>;
+export type Tile = v.InferOutput<typeof TileSchema>;
+export type Section = v.InferOutput<typeof SectionSchema>;
 
-export type TileSize = z.infer<typeof TileSizeSchema>;
-export type PluginSettings = z.infer<typeof PluginSettingsSchema>;
-export type PluginData = z.infer<typeof PluginDataSchema>;
-export type PluginConfiguration = z.infer<typeof PluginConfigurationSchema>;
+export type TileSize = v.InferOutput<typeof TileSizeSchema>;
+export type PluginSettings = v.InferOutput<typeof PluginSettingsSchema>;
+export type PluginData = v.InferOutput<typeof PluginDataSchema>;
+export type PluginConfiguration = v.InferOutput<typeof PluginConfigurationSchema>;
 
-export type AppState = z.infer<typeof AppStateSchema>;
-export type SoundboardData = z.infer<typeof SoundboardDataSchema>;
+export type AppState = v.InferOutput<typeof AppStateSchema>;
+export type SoundboardData = v.InferOutput<typeof SoundboardDataSchema>;

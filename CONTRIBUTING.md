@@ -20,7 +20,7 @@ To keep the project maintainable and healthy, we ask that all contributors:
 - **Follow coding standards**: Write idiomatic TypeScript and adhere to the project's structure.
 - **Ensure compatibility**: Ensure your changes work across supported platforms. Please ensure it works on mobile.
 - **Small PRs**: Keep Pull Requests focused and small. One feature or fix per PR makes the review process much faster.
-- **No external runtime dependencies**: The only allowed 3rd-party runtime dependencies are [`obsidian`](https://github.com/obsidianmd/obsidian-api) and [`zod`](https://github.com/colinhacks/zod)
+- **No external runtime dependencies**: The only allowed 3rd-party runtime dependencies are [`obsidian`](https://github.com/obsidianmd/obsidian-api) and [`valibot`](https://github.com/open-circle/valibot)
 
 ## Getting Started
 

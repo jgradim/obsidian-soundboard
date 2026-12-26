@@ -19,6 +19,7 @@ import {
   type Track,
   SoundboardDataSchema,
 } from "./types";
+import * as v from "valibot";
 import { SoundboardView, VIEW_TYPE_SOUNDBOARD } from "./views/view.soundboard";
 import { appState } from "./state.svelte";
 import { buildDefaultSection, isSoundboardFile } from "./shared";
@@ -158,14 +159,14 @@ export default class Soundboard extends Plugin {
   async loadConfig() {
     const loadedData: unknown = await this.loadData();
 
-    const res = SoundboardDataSchema.safeParse(loadedData);
+    const res = v.safeParse(SoundboardDataSchema, loadedData);
 
     const settings: PluginSettings = res.success
-      ? { ...DEFAULT_SETTINGS, ...res.data.settings }
+      ? { ...DEFAULT_SETTINGS, ...res.output.settings }
       : { ...DEFAULT_SETTINGS };
 
     const data: PluginData = res.success
-      ? { ...DEFAULT_DATA, ...res.data.data }
+      ? { ...DEFAULT_DATA, ...res.output.data }
       : { ...DEFAULT_DATA };
 
     appState.settings = settings;
