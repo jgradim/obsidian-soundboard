@@ -35,7 +35,6 @@ export default function renderRootFolderSettings(
               await plugin.onRootFolderChanged(val);
 
               settingsTab.renderRootFolder();
-              settingsTab.renderTracks();
             })
 
           const suggestions = new FolderInputSuggest(app, text);
@@ -49,7 +48,6 @@ export default function renderRootFolderSettings(
               await plugin.onRootFolderChanged(path);
 
               settingsTab.renderRootFolder();
-              settingsTab.renderTracks();
             })
         })
         .addButton((button) => {

@@ -22,7 +22,6 @@ export default function renderDataSettings(
           .setButtonText("Clear data")
           .onClick(async () => {
             await plugin.clearData();
-            settingsTab.renderTracks();
           })
       })
     }
