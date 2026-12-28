@@ -35,10 +35,34 @@ If your plugin does not need CSS, delete this file.
   .setting-item-info { display: none; }
 }
 
-.mr-auto { margin-right: auto; }
-.flex { display: flex; }
-.gap-8 { gap: var(--size-4-2); }
-.ai-center { align-items: center; }
-.jc-center { justify-content: center; }
-.jc-between { justify-content: space-between; }
-.jc-around { justify-content: space-around; }
+.soundboard-button {
+  display: flex;
+  flex-grow: 1;
+  align-content: center;
+  justify-content: center;
+
+  cursor: pointer;
+  padding: 2px;
+
+  :global(svg.svg-icon) {
+    width: var(--icon-s);
+    height: var(--icon-s);
+  }
+
+  &.disabled {
+    cursor: default;
+
+    :global(svg) { color: #444; }
+  }
+  &.pressed { background: rgba(0, 0, 0, 0.4); }
+}
+
+.mr-auto       { margin-right: auto; }
+.flex          { display: flex; }
+.gap-8         { gap: var(--size-4-2); }
+.ai-center     { align-items: center; }
+.jc-flex-start { justify-content: flex-start; }
+.jc-flex-end   { justify-content: flex-end; }
+.jc-center     { justify-content: center; }
+.jc-between    { justify-content: space-between; }
+.jc-around     { justify-content: space-around; }

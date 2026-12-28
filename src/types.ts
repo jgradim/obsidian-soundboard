@@ -15,13 +15,27 @@ export const TileSchema = v.object({
   loop: v.boolean(),
 });
 
+export const SectionModeSchema = v.picklist(["tiles", "list"])
+
 export const SectionSchema = v.object({
   name: v.nullable(v.string()),
   tiles: v.array(TileSchema),
   autoplay: v.boolean(),
   repeat: v.boolean(),
   visible: v.boolean(),
+  mode: v.optional(SectionModeSchema, "tiles"),
+  volume: v.optional(v.number(), 1)
 });
+
+export const PlaylistSchema = v.object({
+  name: v.nullable(v.string()),
+  tiles: v.array(TileSchema),
+  autoplay: v.boolean(),
+  repeat: v.boolean(),
+  expanded: v.optional(v.boolean(), true),
+  mode: v.optional(v.picklist(["tiles", "list"]), "tiles"),
+  volume: v.optional(v.number(), 1)
+})
 
 export const TileSizeSchema = v.picklist(["s", "m", "l"]);
 
@@ -64,6 +78,7 @@ export const SoundboardDataSchema = v.object({
 
 export type Track = v.InferOutput<typeof TrackSchema>;
 export type Tile = v.InferOutput<typeof TileSchema>;
+export type SectionMode = v.InferOutput<typeof SectionModeSchema>;
 export type Section = v.InferOutput<typeof SectionSchema>;
 
 export type TileSize = v.InferOutput<typeof TileSizeSchema>;

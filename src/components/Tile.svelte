@@ -104,6 +104,11 @@
     if (v < 66) return 'volume-1';
     return 'volume-2';
   });
+  let mode: string = $derived.by(() => {
+    return appState.sections[sectionIdx!]?.mode === 'tiles'
+      ? 'list-item'
+      : 'tile-item';
+  });
 
   // Callbacks
   const onTrackChange = (ev: Event) => {
@@ -206,13 +211,13 @@
   };
 </script>
 
-<div class="tile size-{appState.settings.tileSize}" style={`background: ${background}; color: ${foreground}`}>
+<div class="tile size-{appState.settings.tileSize} {mode}"  style={`background: ${background}; color: ${foreground}`}>
   <div class="tile-controls">
     {#each controls as control (control.icon)}
       <div
         role="button"
         tabindex="0"
-        class="tile-control"
+        class="soundboard-button"
         aria-label={control.label}
         onclick={control.onClick}
         onkeypress={control.onClick}
@@ -327,29 +332,6 @@
     padding-bottom: 10px;
   }
 
-  .tile-control {
-    display: flex;
-    flex-grow: 1;
-    align-content: center;
-    justify-content: center;
-
-    cursor: pointer;
-    padding: 3px;
-    border-radius: 3px;
-
-    :global(svg.svg-icon) {
-      width: var(--icon-s);
-      height: var(--icon-s);
-    }
-
-    &.disabled {
-      cursor: default;
-
-      :global(svg) { color: #444; }
-    }
-    &.pressed { background: rgba(0, 0, 0, 0.4); }
-  }
-
   .tile-info {
     display: flex;
     flex-shrink: 0;
@@ -442,7 +424,7 @@
 
   /* Tile size overrides */
 
-  .tile.size-s {
+  .tile.tile-item.size-s {
     width: 105px;
     height: 105px;
 
@@ -452,7 +434,7 @@
       padding-bottom: 5px;
     }
 
-    .tile-control {
+    .soundboard-button {
       padding: 2px;
 
       :global(svg.svg-icon) {
@@ -497,13 +479,13 @@
     }
   }
 
-  .tile.size-m {
+  .tile.tile-item.size-m {
     width: 120px;
     height: 120px;
 
     font-size: var(--font-smaller);
 
-    .tile-control {
+    .soundboard-button {
       padding: 2px;
 
       :global(svg.svg-icon) {
@@ -544,6 +526,57 @@
         margin-top: 1px;
         width: 15px;
         height: 15px;
+      }
+    }
+  }
+
+  /* List mode */
+  .tile.list-item {
+    flex-flow: row;
+    flex-grow: 1;
+    width: auto;
+    height: 34px;
+    /*max-width: calc(100% - 12px);
+    margin: 2px 0 2px 12px;*/
+    max-width: 100%;
+    margin: -2px 0;
+    gap: 0;
+
+    .tile-controls,
+    .tile-info {
+      padding: 0;
+    }
+
+    .tile-info     { order: 1; }
+    .tile-footer   { order: 2; }
+    .tile-controls { order: 3; }
+
+    .tile-info {
+      flex-direction: row;
+      align-items: center;
+      flex-grow: unset;
+      width: 32%;
+      padding: 0 0 0 2px;
+
+      .track-icon {
+        justify-content: flex-start;
+        flex-grow: 0;
+        margin: 0 4px 0 0;
+
+        :global(svg) {
+          width: 20px !important;
+          height: 20px !important;
+        }
+      }
+
+      .track-name { text-align: left; }
+      select { padding: 0; }
+    }
+
+    .track-volume {
+      &::-webkit-slider-thumb {
+        width: 13px;
+        height: 13px;
       }
     }
   }

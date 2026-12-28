@@ -1,5 +1,6 @@
-import { setIcon, setTooltip } from "obsidian";
+import { setTooltip } from "obsidian";
 import type { Attachment } from "svelte/attachments";
+import { setIcon } from "./set-icon";
 
 // Attachments
 export const icon = (name: string): Attachment<HTMLElement> =>

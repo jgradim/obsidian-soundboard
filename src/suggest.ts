@@ -7,10 +7,13 @@ import {
   TextComponent,
   normalizePath,
   prepareSimpleSearch,
-  setIcon,
 } from "obsidian";
 
 import { LUCIDE_ICON_NAMES } from "./constants/lucide";
+import { CUSTOM_ICON_NAMES } from "./constants/custom-icons";
+import { setIcon } from "./shared/set-icon";
+
+const ALL_ICON_NAMES = [...CUSTOM_ICON_NAMES, ...LUCIDE_ICON_NAMES];
 
 export class FolderInputSuggest extends AbstractInputSuggest<FuzzyMatch<TFolder>> {
   private folders: TFolder[];
@@ -51,7 +54,7 @@ export class IconInputSuggest extends AbstractInputSuggest<FuzzyMatch<string>> {
     const search = prepareSimpleSearch(query);
     const results = [];
 
-    for (const item of LUCIDE_ICON_NAMES) {
+    for (const item of ALL_ICON_NAMES) {
       const match = search(item);
       if (match) {
         results.push({ item, match });
